@@ -1,0 +1,15 @@
+apache-airflow==2.8.1
+pandas==2.0.3
+psycopg2-binary==2.9.7
+requests==2.31.0
+python-dotenv==1.0.0
+sqlalchemy==1.4.51
+
+# Added beyond the Coursera starter template -- these are what actually
+# make this a Spark + dbt project instead of just pandas + Airflow.
+pyspark==3.5.0
+dbt-core==1.7.4
+dbt-postgres==1.7.4
+
+# Testing
+pytest==7.4.3

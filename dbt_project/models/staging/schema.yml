@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: One row per current customer_id, cleaned and de-duplicated.
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+      - name: email
+        tests: [not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['active', 'inactive', 'unknown']
+
+  - name: stg_orders
+    description: One row per order, cleaned and de-duplicated.
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: total_amount
+        tests: [not_null]
+
+  - name: stg_order_items
+    description: One row per (order_id, product_id) line item.
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
+
+  - name: stg_products
+    description: One row per current product_id.
+    columns:
+      - name: product_id
+        tests: [not_null, unique]
+      - name: price
+        tests: [not_null]

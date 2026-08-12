@@ -1,0 +1,14 @@
+# Copy to ~/.dbt/profiles.yml (or set DBT_PROFILES_DIR to this folder) and
+# fill in real values. Never commit a profiles.yml with real credentials.
+pipeline_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DB_HOST', 'localhost') }}"
+      port: "{{ env_var('DB_PORT', '5432') | as_number }}"
+      user: "{{ env_var('DB_USER', 'pipeline_user') }}"
+      password: "{{ env_var('DB_PASSWORD', 'secure_password') }}"
+      dbname: "{{ env_var('DB_NAME', 'analytics') }}"
+      schema: analytics
+      threads: 4

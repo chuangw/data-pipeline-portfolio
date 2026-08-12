@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: SCD2 customer dimension. One row per customer per change, full history preserved.
+    columns:
+      - name: dim_customer_key
+        tests: [not_null, unique]
+      - name: customer_id
+        tests: [not_null]
+      - name: effective_start_date
+        tests: [not_null]
+      - name: is_current
+        tests: [not_null]
+
+  - name: fct_daily_orders
+    description: Daily order metrics grouped by customer segment.
+    columns:
+      - name: order_date
+        tests: [not_null]
+      - name: total_sales
+        tests: [not_null]
+      - name: order_count
+        tests: [not_null]
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [order_date, customer_segment]

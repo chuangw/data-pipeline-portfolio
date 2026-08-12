@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: >
+      Landing tables written by the Python extractors (src/extractors/*).
+      Untransformed except for basic typing done at load time.
+    tables:
+      - name: customers
+        loaded_at_field: _extracted_at
+        freshness:
+          warn_after: {count: 26, period: hour}
+          error_after: {count: 48, period: hour}
+      - name: orders
+      - name: order_items
+      - name: products
